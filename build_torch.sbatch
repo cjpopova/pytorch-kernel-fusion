@@ -4,7 +4,7 @@
 #SBATCH --gpus=a100:1               # lets the build see the GPU/arch (optional)
 #SBATCH --cpus-per-task=16
 #SBATCH --mem=64G
-#SBATCH --time=20:00
+#SBATCH --time=4:00:00
 #SBATCH --output=build_%j.log
 
 module purge
@@ -17,7 +17,7 @@ source /scratch/zt1/project/cmsc828/user/caspar/torch-setup/envs/torchbuild/bin/
 
 unset CMAKE_ROOT
 export CMAKE_PREFIX_PATH="$VIRTUAL_ENV"
-#pip install cmake ninja
+pip install "cmake<4" ninja
 export CMAKE_EXECUTABLE=$(which cmake)
 which cmake; cmake --version
 
@@ -29,6 +29,5 @@ export MAX_JOBS=$SLURM_CPUS_PER_TASK
 export TMPDIR=/scratch/zt1/project/cmsc828/user/caspar/tmp && mkdir -p $TMPDIR
 # optional: export USE_NCCL=1 USE_DISTRIBUTED=1
 
-which cmake; cmake --version
 python setup.py develop 
 # or: pip install --no-build-isolation -v -e .
